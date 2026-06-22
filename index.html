@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos | Premium Precision Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Inter font for UI, JetBrains Mono for the timer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <main class="app-container">
+        <header>
+            <div class="logo">CHRONOS</div>
+            <div class="status-indicator" id="status-tag">Ready</div>
+        </header>
+
+        <section class="timer-section">
+            <div class="timer-display" id="display" aria-live="polite">
+                <span class="unit">00</span><span class="sep">:</span>
+                <span class="unit">00</span><span class="sep">:</span>
+                <span class="unit">00</span><span class="sep small">:</span>
+                <span class="unit ms">00</span>
+            </div>
+        </section>
+
+        <section class="controls">
+            <button id="lap-btn" class="btn btn-secondary" disabled title="Record Lap">Lap</button>
+            
+            <div class="main-actions">
+                <button id="start-btn" class="btn btn-primary" title="Start Timer">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Start
+                </button>
+                <button id="pause-btn" class="btn btn-warning hidden" title="Pause Timer">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    Pause
+                </button>
+            </div>
+
+            <button id="reset-btn" class="btn btn-secondary" title="Reset Timer">Reset</button>
+        </section>
+
+        <section class="laps-container">
+            <div class="laps-header">
+                <h3>Laps</h3>
+                <div class="stats" id="stats-bar">
+                    <span id="fastest-stat" class="stat-pill hidden">Fastest: --</span>
+                </div>
+            </div>
+            <div class="laps-list-wrapper">
+                <ul id="laps-list" class="laps-list">
+                    <!-- Lap entries will be injected here -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <p>No laps recorded</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
